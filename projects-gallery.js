@@ -2710,28 +2710,41 @@ beneath the modal content.
 
 /* ---------- Modal Open Fade ---------- */
 
+/*
+Keep a transition duration on the root so Vue preserves the existing
+enter-transition timing, but keep the root visually opaque.
+*/
 #app3 .modalfade-enter-active {
 transition: opacity 0.14s ease-out;
 }
 
+#app3 .modalfade-enter,
+#app3 .modalfade-enter-to {
+opacity: 1;
+}
+
+/* Fade only the dark backdrop. */
+#app3 .modalfade-enter-active .project-modal-backdrop {
+transition: opacity 0.14s ease-out;
+}
+
+#app3 .modalfade-enter .project-modal-backdrop {
+opacity: 0;
+}
+
+#app3 .modalfade-enter-to .project-modal-backdrop {
+opacity: 1;
+}
+
+/* Keep the cream modal opaque and animate only its subtle movement/scale. */
 #app3 .modalfade-enter-active .project-modal {
-transition:
-opacity 0.14s ease-out,
-transform 0.14s ease-out;
+transition: transform 0.14s ease-out;
 transform-origin: center center;
 }
 
-#app3 .modalfade-enter {
-opacity: 0;
-}
-
 #app3 .modalfade-enter .project-modal {
-opacity: 0;
-transform: translate(-50%, calc(-50% + 6px)) scale(0.985);
-}
-
-#app3 .modalfade-enter-to {
 opacity: 1;
+transform: translate(-50%, calc(-50% + 6px)) scale(0.985);
 }
 
 #app3 .modalfade-enter-to .project-modal {
@@ -2767,6 +2780,7 @@ transition: none;
 
 @media (prefers-reduced-motion: reduce) {
   #app3 .modalfade-enter-active,
+  #app3 .modalfade-enter-active .project-modal-backdrop,
   #app3 .modalfade-enter-active .project-modal {
     transition: none;
   }
