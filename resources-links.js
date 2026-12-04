@@ -539,7 +539,7 @@ translate: none !important;
       "A visual-technique library organized by camera moves, framing, transitions and effects. Fantastic for finding the name and examples of an idea in your head.",
     "filmgrab":
       "A huge archive of carefully selected movie stills. Great for composition, lighting, colour and remembering that every frame is a design.",
-    "framethrower":
+    "framethrowerai":
       "A searchable library of film, animation and commercial references, featuring millions of frames and clips for visual research, cinematography, composition and inspiration.",
     "shotcafe":
       "A searchable movie-stills database organized by tags, colour, director and cinematographer. Very handy for decks, moodboards and shot research.",
